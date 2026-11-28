@@ -128,19 +128,25 @@
 					</section>
 <section id="next-project" class="wrapper style1">
     <div class="inner">
-        <h2 class="major">Next Project: Pen Cap Production Line</h2>
+        <h2 class="major">Next Project: Mini Desk Fan Production Line</h2>
         <p>
             I plan to develop a Python simulation of a production line
-            for plastic pen caps. The process will include molding,
-            cooling, quality inspection, sorting, and packaging.
-            Caps that pass inspection will move to packaging, while
-            defective caps will be rejected.
+            that assembles mini desk fans. Each fan will consist of a
+            base, stand, motor, blades, protective guard, switch,
+            and power cable.
         </p>
         <p>
-            The operator interface will display production progress,
-            accepted and rejected caps, and machine status.
-            The project will also track maintenance activities
-            and display production measurements in Grafana.
+            The line will assemble the base and stand, mount the motor,
+            fit the blades and guard, and install the switch and power
+            connection. A final test will check simulated motor speed,
+            temperature, and vibration before accepted fans are packaged.
+            Rejected units will be recorded with a specific defect reason.
+        </p>
+        <p>
+            An HMI will provide Start, Stop, and Reset controls and display
+            production progress, completed fans, rejected units, and machine
+            faults. Measurements will be stored in InfluxDB and displayed
+            on a Grafana dashboard.
         </p>
         <p><strong>Status:</strong> Planned project</p>
     </div>
