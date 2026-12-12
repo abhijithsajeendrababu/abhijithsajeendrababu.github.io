@@ -11,8 +11,131 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
+        <style>
+            .game-page #wrapper > header {
+                padding: 5.5em 0 1.75em;
+                margin-bottom: 0;
+            }
+            .game-page #wrapper > header .inner,
+            .game-page #wrapper > .wrapper > .inner,
+            .game-page #footer > .inner {
+                width: min(55em, calc(100% - 4em));
+                margin-inline: auto;
+            }
+            .game-page #wrapper > header h2 {
+                margin-bottom: 0.6em;
+                border-bottom-color: rgba(136, 213, 162, 0.45);
+            }
+            .game-page #wrapper > header p {
+                margin-bottom: 0;
+            }
+            .game-page #wrapper > .wrapper {
+                margin: 0;
+            }
+            .game-page #wrapper > .wrapper::before,
+            .game-page #wrapper > .wrapper::after {
+                display: none;
+            }
+            .game-page #wrapper > .wrapper > .inner {
+                padding: 2em 0 2.5em;
+            }
+            .game-page .game-overview {
+                display: grid;
+                grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+                align-items: center;
+                gap: 2.5em;
+            }
+            .game-page .game-overview p {
+                margin-bottom: 0;
+            }
+            .game-page .game-screenshot {
+                display: block;
+                margin: 0;
+                border: 1px solid rgba(136, 213, 162, 0.35);
+                border-radius: 0.4em;
+                overflow: hidden;
+                box-shadow: 0 0.6em 1.8em rgba(0, 0, 0, 0.18);
+            }
+            .game-page .game-screenshot img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+            .game-page .game-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.85em;
+                margin-top: 1.75em;
+            }
+            .game-page .button.primary {
+                background-color: #9cddb2;
+                color: #172a22 !important;
+                box-shadow: none;
+            }
+            .game-page .button.primary:hover {
+                background-color: #b6e8c6;
+            }
+            .game-page .game-screenshot:focus-visible,
+            .game-page .button:focus-visible {
+                outline: 3px solid #9cddb2;
+                outline-offset: 4px;
+            }
+            .game-page .game-instructions {
+                margin-top: 2.5em;
+            }
+            .game-page .game-controls {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1em;
+                padding: 0;
+                margin: 0;
+                list-style: none;
+            }
+            .game-page .game-controls li {
+                padding: 1em 1.1em;
+                border-left: 3px solid #9cddb2;
+                background: rgba(255, 255, 255, 0.035);
+                border-radius: 0 0.25em 0.25em 0;
+            }
+            .game-page #footer {
+                margin-top: 0;
+                padding-top: 0;
+            }
+            .game-page #footer > .inner {
+                padding: 1.5em 0 2em;
+            }
+            .game-page #footer .copyright {
+                margin: 0;
+            }
+            @media screen and (max-width: 736px) {
+                .game-page #wrapper > header {
+                    padding: 5em 0 1.25em;
+                }
+                .game-page .game-overview,
+                .game-page .game-controls {
+                    grid-template-columns: 1fr;
+                }
+                .game-page .game-overview {
+                    gap: 1.75em;
+                }
+                .game-page .game-instructions {
+                    margin-top: 2em;
+                }
+            }
+            @media screen and (max-width: 480px) {
+                .game-page #wrapper > header .inner,
+                .game-page #wrapper > .wrapper > .inner,
+                .game-page #footer > .inner {
+                    width: calc(100% - 3em);
+                }
+                .game-page .game-actions .button {
+                    width: 100%;
+                }
+            }
+        </style>
 	</head>
-	<body class="is-preload">
+	<body class="is-preload game-page">
 
 		<!-- Page Wrapper -->
 			<div id="page-wrapper">
@@ -50,36 +173,33 @@
 
     <div class="wrapper">
         <div class="inner">
-            <section>
-                <h3 class="major">About the Game</h3>
-                <p>
-                    I built Python Mini Cup for my first-semester Programming
-                    module. The goal is to score as many penalties as you can
-                    against a goalkeeper who moves from side to side. Every
-                    goal adds to your score and makes the goalkeeper faster.
-                </p>
-<span class="image fit">
-    <img src="images/python-mini-cup-gameplay.png"
-         alt="Python Mini Cup gameplay showing the goalkeeper, aiming line, and score.">
-</span>
-			</section>
+            <section class="game-overview" aria-labelledby="about-game">
+                <div>
+                    <h3 class="major" id="about-game">About the Game</h3>
+                    <p>
+                        I built Python Mini Cup for my first-semester Programming
+                        module. The goal is to score as many penalties as you can
+                        against a goalkeeper who moves from side to side. Every
+                        goal adds to your score and makes the goalkeeper faster.
+                    </p>
+                    <div class="game-actions">
+                        <a class="button primary" href="https://github.com/abhijithsajeendrababu/python-mini-cup">View source on GitHub</a>
+                        <a class="button" href="index.html#mini-cup">Back to projects</a>
+                    </div>
+                </div>
+                <a class="game-screenshot" href="images/python-mini-cup-gameplay.png" aria-label="Open the gameplay screenshot at full size">
+                    <img src="images/python-mini-cup-gameplay.png" width="797" height="597"
+                         alt="Python Mini Cup gameplay showing the goalkeeper, aiming line, and score.">
+                </a>
+            </section>
 
-            <section>
-                <h3 class="major">How to Play</h3>
-                <ul>
+            <section class="game-instructions" aria-labelledby="how-to-play">
+                <h3 class="major" id="how-to-play">How to Play</h3>
+                <ul class="game-controls">
                     <li>Use the mouse to aim and click to shoot.</li>
                     <li>A saved or missed shot ends the game.</li>
                     <li>After game over, click or press R to try again.</li>
                 </ul>
-            </section>
-
-            <section>
-                <h3 class="major">View the Code</h3>
-                <p>
-                    <a href="https://github.com/abhijithsajeendrababu/python-mini-cup">
-                        Python Mini Cup on GitHub
-                    </a>
-                </p>
             </section>
         </div>
     </div>
