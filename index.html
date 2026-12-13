@@ -10,14 +10,63 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content="Python projects by Abhijith Sajeendra Babu, including a mini desk fan production simulation with a Tkinter HMI, InfluxDB, Grafana, CMMS, and synthetic image inspection." />
-        <link rel="stylesheet" href="assets/css/main.css" />
+        <link rel="stylesheet" href="assets/css/main.css?v=20261213-menu" />
         <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
         <style>
+            .portfolio-page #banner {
+                padding: 5.75em 0 7.25em;
+                margin-bottom: -6.5em;
+            }
+            .portfolio-page #banner .inner,
+            .portfolio-page #next-project > .inner,
+            .portfolio-page #mini-cup > .inner,
+            .portfolio-page #footer > .inner {
+                width: min(50em, calc(100% - 4em));
+                margin-inline: auto;
+            }
+            .portfolio-page #banner h2 {
+                font-size: 2em;
+                border-bottom-color: rgba(155, 200, 245, 0.4);
+            }
+            .portfolio-page #banner p {
+                max-width: 60ch;
+                margin-bottom: 1.5em;
+            }
+            .portfolio-page #banner .actions {
+                margin-bottom: 0;
+            }
+            .portfolio-page #next-project > .inner,
+            .portfolio-page #mini-cup > .inner {
+                padding-inline: 0;
+            }
+            .portfolio-page #next-project h2.major {
+                border-bottom-color: rgba(155, 200, 245, 0.4);
+            }
+            .portfolio-page #next-project > .inner > p {
+                max-width: 80ch;
+            }
+            .portfolio-page #next-project strong {
+                font-weight: 600;
+            }
+            .portfolio-page #banner .button.primary,
+            .portfolio-page #next-project .button.primary {
+                background-color: #9bc8f5;
+                color: #1c2a42 !important;
+                box-shadow: none;
+            }
+            .portfolio-page #banner .button.primary:hover,
+            .portfolio-page #next-project .button.primary:hover {
+                background-color: #beddfa;
+            }
             #next-project .project-evidence {
                 margin: 0 0 2.5em;
             }
             #next-project .project-evidence .image {
                 margin-bottom: 0.75em;
+                border: 1px solid rgba(155, 200, 245, 0.3);
+                border-radius: 0.4em;
+                overflow: hidden;
+                box-shadow: 0 0.6em 1.8em rgba(0, 0, 0, 0.15);
             }
             #next-project .project-evidence img {
                 height: auto;
@@ -25,13 +74,41 @@
             #next-project figcaption {
                 font-size: 0.9em;
             }
+            .portfolio-page .button:focus-visible,
+            #next-project .project-evidence a:focus-visible {
+                outline: 3px solid #9bc8f5;
+                outline-offset: 4px;
+            }
             #next-project,
             #mini-cup {
                 scroll-margin-top: 5em;
             }
+            @media screen and (max-width: 980px) {
+                .portfolio-page #banner {
+                    margin-bottom: -4.75em;
+                    padding-bottom: 5.5em;
+                }
+            }
+            @media screen and (max-width: 736px) {
+                .portfolio-page #banner {
+                    padding: 5em 0 4em;
+                    margin-bottom: -2.5em;
+                }
+                .portfolio-page #banner h2 {
+                    font-size: 1.5em;
+                }
+            }
+            @media screen and (max-width: 480px) {
+                .portfolio-page #banner .inner,
+                .portfolio-page #next-project > .inner,
+                .portfolio-page #mini-cup > .inner,
+                .portfolio-page #footer > .inner {
+                    width: calc(100% - 3em);
+                }
+            }
         </style>
     </head>
-    <body class="is-preload">
+    <body class="is-preload portfolio-page">
         <div id="page-wrapper">
             <header id="header" class="alt">
                 <h1><a href="index.html">Abhijith Sajeendra Babu</a></h1>
@@ -40,9 +117,9 @@
 
             <nav id="menu" aria-label="Main navigation">
                 <div class="inner">
-                    <h2>Projects</h2>
+                    <h2>Menu</h2>
                     <ul class="links">
-                        <li><a href="#next-project">Mini Desk Fan Production Line</a></li>
+                        <li><a href="#next-project">Mini Desk Fan</a></li>
                         <li><a href="elements.html">Python Mini Cup</a></li>
                         <li><a href="https://github.com/abhijithsajeendrababu">GitHub profile</a></li>
                     </ul>
@@ -55,7 +132,7 @@
                     <h2>Abhijith Sajeendra Babu</h2>
                     <p>Python projects in production simulation and game development</p>
                     <ul class="actions">
-                        <li><a href="#next-project" class="button">View production project</a></li>
+                        <li><a href="#next-project" class="button primary">View production project</a></li>
                     </ul>
                 </div>
             </section>
@@ -64,20 +141,20 @@
                 <section id="next-project" class="wrapper style1">
                     <div class="inner">
                         <h2 class="major">Mini Desk Fan Production Line</h2>
-                        <p>I developed this Python simulation for my Advanced Programming final project. It processes one fan at a time through six stages, assembling the base and stand, installing the motor, fitting the blades and guard, connecting the switch and power cable, inspecting the fan, and packaging accepted units. Simulated assembly defects and failed inspections reject a fan with a recorded reason.</p>
-                        <p>A Tkinter HMI provides Start, Stop, Reset, and conveyor jam controls, along with counters, stage progress, and a production log. InfluxDB stores production events, machine faults, and simulated motor speed, temperature, and vibration readings. Grafana displays these readings alongside completed fans, rejected fans, rejection rate, and conveyor jam count.</p>
-                        <p>A basic CMMS stores maintenance records in SQLite. A simulated jam creates an Open record that can be completed with repair notes. Manual AI inspection uses a locally trained Random Forest to classify synthetic fan drawings as normal, missing a blade, or missing a guard. It correctly classified 265 of 270 test drawings (98.1%). This evaluation covers generated drawings, and the AI demonstration operates independently of production decisions.</p>
-                        <p>I used Git and GitHub for version control, Docker for InfluxDB and Grafana, and AI coding assistance during development. Testing covered a fresh setup, maintenance record persistence, and a database outage. During the outage, the HMI remained responsive and new writes resumed after recovery. The simulation has limited write retries and no durable offline queue, so recovering every event generated during an outage requires further work.</p>
-                        <ul class="actions">
-                            <li><a href="https://github.com/abhijithsajeendrababu/MiniDeskFanProductionLine" class="button primary">View source on GitHub</a></li>
-                            <li><a href="https://github.com/abhijithsajeendrababu/MiniDeskFanProductionLine#initial-setup" class="button">Setup instructions</a></li>
-                        </ul>
+                        <p>I developed this <strong>Python</strong> simulation for my Advanced Programming final project. It processes one fan at a time through six stages, assembling the base and stand, installing the motor, fitting the blades and guard, connecting the switch and power cable, inspecting the fan, and packaging accepted units. Simulated assembly defects and failed inspections reject a fan with a recorded reason.</p>
+                        <p>A Tkinter HMI provides Start, Stop, Reset, and conveyor jam controls, along with counters, stage progress, and a production log. <strong>InfluxDB</strong> stores production events, machine faults, and simulated motor speed, temperature, and vibration readings. <strong>Grafana</strong> displays these readings alongside completed fans, rejected fans, rejection rate, and conveyor jam count.</p>
                         <figure class="project-evidence">
                             <a class="image fit" href="images/fan-production-hmi.png" aria-label="Open the production HMI screenshot at full size">
                                 <img src="images/fan-production-hmi.png" alt="Running production HMI showing six assembly stages, 35 completed fans, three rejected fans, simulated inspection readings, and the production log." width="1918" height="1133" loading="lazy" />
                             </a>
                             <figcaption>The HMI during normal production, with the current assembly stage and latest simulated inspection readings.</figcaption>
                         </figure>
+                        <p>A basic <strong>CMMS</strong> stores maintenance records in SQLite. A simulated jam creates an Open record that can be completed with repair notes. Manual <strong>AI inspection</strong> uses a locally trained Random Forest to classify synthetic fan drawings as normal, missing a blade, or missing a guard. It correctly classified 265 of 270 test drawings (98.1%). This evaluation covers generated drawings, and the AI demonstration operates independently of production decisions.</p>
+                        <p>I used Git and GitHub for version control, Docker for InfluxDB and Grafana, and AI coding assistance during development. Testing covered a fresh setup, maintenance record persistence, and a database outage. During the outage, the HMI remained responsive and new writes resumed after recovery. The simulation has limited write retries and no durable offline queue, so recovering every event generated during an outage requires further work.</p>
+                        <ul class="actions">
+                            <li><a href="https://github.com/abhijithsajeendrababu/MiniDeskFanProductionLine" class="button primary">View source on GitHub</a></li>
+                            <li><a href="https://github.com/abhijithsajeendrababu/MiniDeskFanProductionLine#initial-setup" class="button">Setup instructions</a></li>
+                        </ul>
                         <figure class="project-evidence">
                             <a class="image fit" href="images/fan-production-grafana.png" aria-label="Open the Grafana dashboard screenshot at full size">
                                 <img src="images/fan-production-grafana.png" alt="Recovered Grafana dashboard showing four production summary panels and graphs for vibration, motor speed, and temperature." width="1920" height="1120" loading="lazy" />
